@@ -23,6 +23,18 @@
 
 ---
 
+## 📸 界面预览
+
+| 顶部参数输入 | 生成的训练计划 |
+| --- | --- |
+| ![顶部参数输入](screenshots/01-hero-builder.png) | ![生成的训练计划](screenshots/02-plan.png) |
+
+| 徒手动作库 | 打卡日历 |
+| --- | --- |
+| ![徒手动作库](screenshots/03-library.png) | ![打卡日历](screenshots/04-calendar.png) |
+
+---
+
 ## 📁 目录结构
 
 ```
