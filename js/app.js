@@ -389,6 +389,40 @@ $('#calImportFile').addEventListener('change', e => {
   };
   reader.readAsText(file);
 });
+
+// 清除当月打卡（自定义确认弹窗，清除日历当前翻到的月份）
+const clearModal = $('#clearModal');
+let pendingClearKeys = [];
+
+// 轻提示
+let toastTimer = null;
+function showToast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+$('#calClearMonth').addEventListener('click', () => {
+  const prefix = viewY + '-' + pad2(viewM + 1) + '-';
+  const keys = Object.keys(calMap).filter(k => k.startsWith(prefix));
+  if (!keys.length){ showToast(viewY + ' 年 ' + (viewM + 1) + ' 月没有打卡记录，无需清除'); return; }
+  pendingClearKeys = keys;
+  $('#clearInfo').textContent =
+    '将删除 ' + viewY + ' 年 ' + (viewM + 1) + ' 月的 ' + keys.length + ' 天打卡记录';
+  clearModal.classList.add('open');
+});
+$('#clearCancel').addEventListener('click', () => clearModal.classList.remove('open'));
+$('#clearBackup').addEventListener('click', () => $('#calExportJson').click());
+$('#clearConfirm').addEventListener('click', () => {
+  pendingClearKeys.forEach(k => delete calMap[k]);
+  localStorage.setItem(CAL_KEY, JSON.stringify(calMap));
+  renderCal();
+  clearModal.classList.remove('open');
+  showToast('已清除 ' + viewY + ' 年 ' + (viewM + 1) + ' 月的 ' + pendingClearKeys.length + ' 天打卡记录');
+});
+clearModal.addEventListener('click', e => { if (e.target === clearModal) clearModal.classList.remove('open'); });
 renderCal();
 
 // ---------- 组间休息倒计时 ----------

@@ -82,6 +82,7 @@
           <button id="calExportCsv" type="button" style="font-size:13px">导出 CSV</button>
           <button id="calImport" type="button" style="font-size:13px">导入恢复</button>
           <input type="file" id="calImportFile" accept=".json,application/json" style="display:none">
+          <button id="calClearMonth" type="button" class="danger" style="font-size:13px">清除当月</button>
           <button id="calPrev" type="button" aria-label="上个月">‹</button>
           <button id="calToday" type="button" style="font-size:13px">回到本月</button>
           <button id="calNext" type="button" aria-label="下个月">›</button>
@@ -166,6 +167,24 @@
     <button class="gif-modal-close" id="modalClose" type="button">关闭</button>
   </div>
 </div>
+
+<!-- 清除本月确认弹窗 -->
+<div class="confirm-modal" id="clearModal" role="dialog" aria-modal="true" aria-label="清除当月打卡确认">
+  <div class="confirm-box">
+    <div class="confirm-icon">⚠</div>
+    <h4>清除当月打卡？</h4>
+    <p class="confirm-info" id="clearInfo"></p>
+    <p class="confirm-note">仅删除当前显示月份的记录，其他月份的打卡不受影响。<br>此操作不可撤销，建议先导出备份。</p>
+    <div class="confirm-actions">
+      <button class="btn-backup" id="clearBackup" type="button">先导出备份</button>
+      <button class="btn-ghost" id="clearCancel" type="button">取消</button>
+      <button class="btn-danger" id="clearConfirm" type="button">确认清除</button>
+    </div>
+  </div>
+</div>
+
+<!-- 轻提示 -->
+<div class="toast" id="toast"></div>
 
 <script src="js/exercises.js"></script>
 <script src="js/app.js"></script>
