@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>徒手训练推荐工具 · 零器械定制你的计划</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <h1>徒手训练<em>推荐工具</em></h1>
+    <p>选三个参数，一秒生成你的专属计划 · 45 个零器械动作 · 动图示范 · 难度分级</p>
+  </div>
+</header>
+
+<!-- ============ 参数输入 ============ -->
+<section class="section" id="builder">
+  <div class="container">
+    <h2>① 告诉我你的情况</h2>
+    <p class="sub">三个选择，剩下的交给推荐引擎。你的选择会自动保存在本机浏览器。</p>
+    <div class="form-card">
+      <div class="form-row">
+        <label>训练目标</label>
+        <div class="seg" id="segGoal">
+          <button data-v="muscle" class="sel">增肌<small>力量与围度</small></button>
+          <button data-v="fatloss">减脂<small>高次数短休息</small></button>
+          <button data-v="fitness">塑形健康<small>均衡稳步</small></button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>健身水平</label>
+        <div class="seg" id="segLevel">
+          <button data-v="1" class="sel">新手<small>零基础 / 刚起步</small></button>
+          <button data-v="2">有基础<small>规律训练 3 个月+</small></button>
+          <button data-v="3">进阶老手<small>系统训练 1 年+</small></button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>每周可训练天数<small>系统会自动安排训练日与休息日</small></label>
+        <div class="seg" id="segDays">
+          <button data-v="2">2 天</button>
+          <button data-v="3" class="sel">3 天</button>
+          <button data-v="4">4 天</button>
+          <button data-v="5">5 天</button>
+          <button data-v="6">6 天</button>
+        </div>
+      </div>
+      <button class="btn-generate" id="btnGenerate">生成我的训练计划 ⚡</button>
+      <div class="restore-hint" id="restoreHint">已自动恢复你上次的选择与计划</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 计划输出 ============ -->
+<section class="section" id="plan" style="padding-top:0">
+  <div class="container">
+    <h2>② 你的专属训练计划</h2>
+    <p class="sub">点击动图可放大查看标准动作与要点。</p>
+    <div class="empty-hint" id="planEmpty"><b>☝</b>先在上方选好参数，点击「生成我的训练计划」</div>
+    <div id="planResult" style="display:none">
+      <div id="planMeta"></div>
+      <div id="planDays"></div>
+      <div class="advice">
+        <ul id="planAdvice"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 打卡日历 ============ -->
+<section class="section" id="calendar" style="padding-top:0">
+  <div class="container">
+    <h2>③ 打卡日历</h2>
+    <p class="sub">浅色底的是你当前方案的计划训练日；练完点当天日期打卡，再点一次取消。数据保存在本机浏览器，可随时导出备份。</p>
+    <div class="cal-wrap">
+      <div class="cal-head">
+        <div class="cal-title" id="calTitle"></div>
+        <div class="cal-nav">
+          <button id="calExportJson" type="button" style="font-size:13px">导出 JSON</button>
+          <button id="calExportCsv" type="button" style="font-size:13px">导出 CSV</button>
+          <button id="calImport" type="button" style="font-size:13px">导入恢复</button>
+          <input type="file" id="calImportFile" accept=".json,application/json" style="display:none">
+          <button id="calPrev" type="button" aria-label="上个月">‹</button>
+          <button id="calToday" type="button" style="font-size:13px">回到本月</button>
+          <button id="calNext" type="button" aria-label="下个月">›</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><i style="background:linear-gradient(135deg,var(--primary),var(--primary-dark))"></i>已打卡</span>
+        <span><i style="background:#FFF1EA;border:1px solid #FFD9C7"></i>计划训练日</span>
+        <span><i style="background:#fff;border:2px solid var(--primary)"></i>今天</span>
+      </div>
+      <div class="cal-stats">
+        <div class="cal-stat"><b id="statMonth">0</b><span>本月打卡（天）</span></div>
+        <div class="cal-stat"><b id="statStreak">0</b><span>当前连续打卡（天）</span></div>
+        <div class="cal-stat"><b id="statTotal">0</b><span>累计打卡（天）</span></div>
+        <div class="cal-stat"><b id="statRate">0%</b><span>本月计划完成率</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 动作库 ============ -->
+<section class="section" id="library" style="background:var(--gray-100)">
+  <div class="container">
+    <h2>④ 徒手动作库</h2>
+    <p class="sub">45 个零器械动作，按部位与难度分类。计划中想替换动作？从这里按同部位挑一个同/高一级的即可。</p>
+    <div class="lib-filters">
+      <div class="seg" id="libParts">
+        <button data-v="all" class="sel">全部部位</button>
+        <button data-v="chest">胸</button>
+        <button data-v="back">背</button>
+        <button data-v="shoulder">肩</button>
+        <button data-v="arm">手臂</button>
+        <button data-v="leg">腿</button>
+        <button data-v="core">核心</button>
+        <button data-v="cardio">心肺</button>
+      </div>
+      <div class="seg" id="libDiffs">
+        <button data-v="all" class="sel">全部难度</button>
+        <button data-v="1">入门</button>
+        <button data-v="2">进阶</button>
+        <button data-v="3">高阶</button>
+      </div>
+    </div>
+    <div class="lib-count" id="libCount"></div>
+    <div class="lib-grid" id="libGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><b>徒手训练推荐工具</b> · 数据保存在本机浏览器（localStorage），不上传任何信息</p>
+    <p style="margin-top:6px">训练存在个体差异，如出现关节疼痛请立即停止并咨询专业人士</p>
+  </div>
+</footer>
+
+<!-- 悬浮倒计时器 -->
+<button class="timer-fab" id="timerFab" aria-label="打开休息计时器">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+</button>
+<div class="timer-panel" id="timerPanel" role="dialog" aria-label="组间休息倒计时">
+  <div class="t-head"><b>组间休息倒计时</b><button class="t-close" id="timerClose" aria-label="收起计时器">✕</button></div>
+  <div class="timer-display" id="timerDisplay">01:30</div>
+  <div class="timer-presets">
+    <button data-sec="40" type="button">40s</button>
+    <button data-sec="60" type="button">60s</button>
+    <button data-sec="90" class="sel" type="button">90s</button>
+    <button data-sec="120" type="button">120s</button>
+  </div>
+  <div class="timer-actions">
+    <button class="t-start" id="timerStart" type="button">开始</button>
+    <button class="t-reset" id="timerReset" type="button">重置</button>
+  </div>
+</div>
+
+<!-- 动图弹窗 -->
+<div class="gif-modal" id="gifModal" role="dialog" aria-modal="true" aria-label="动作示范">
+  <div class="gif-modal-box">
+    <img id="modalImg" src="" alt="动作示范动图">
+    <h4 id="modalName"></h4>
+    <p id="modalDesc"></p>
+    <button class="gif-modal-close" id="modalClose" type="button">关闭</button>
+  </div>
+</div>
+
+<script src="js/exercises.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
